@@ -246,7 +246,12 @@ function giveStep(){
   if(giver.local&&isBot(giver)){if(G.t>=c.ta)doGive(giver,autoTargets(giver,st?1:2),st);}
   else if(amCoord()&&G.t>=c.ta+25)doGive(giver,autoTargets(giver,st?1:2),st);
 }
-function autoTargets(giver,n){return G.players.filter(q=>q!==giver).map(q=>[q,Math.abs(q.bac+pend(q)-P.peak)+rand(0,.05)]).sort((a,b)=>a[1]-b[1]).map(q=>q[0]).slice(0,n);}   // whoever sits closest to the peak
+// A bot's beers are a weighted draw: sitting on the peak makes you twice as likely a target as being far from it, but nobody is safe.
+function autoTargets(giver,n){
+  const pool=G.players.filter(q=>q!==giver).map(q=>[q,1+clamp(1-Math.abs(q.bac+pend(q)-P.peak)/.2,0,1)]),out=[];
+  while(out.length<n&&pool.length){let r=Math.random()*pool.reduce((a,q)=>a+q[1],0),k=0;while(k<pool.length-1&&(r-=pool[k][1])>0)k++;out.push(pool.splice(k,1)[0][0]);}
+  return out;
+}
 function doGive(giver,targets,st){
   const g=G.g;if(g.ph!=='end'||giftStage(g)!==st||!targets.length)return;
   const key=(g.gid||0)+':'+g.r+':'+st,now=performance.now();if(G.giveTry===key&&now-G.giveAt<3000)return;G.giveTry=key;G.giveAt=now;       // one attempt at a time
@@ -307,7 +312,7 @@ function sleepCheck(p){
 function canUse(p){
   if(p.asleep||busy(p)||G.t<p.cdUntil)return false;
   if(p.ch.id==='christian')return(G.phase==='play'||G.phase==='countdown')&&p.bac>P.peak;     // any time, as long as he is over the peak: mid-task, after finishing, during the countdown
-  return G.phase==='play'&&!p.done&&p.st==='between'&&G.t>=p.distractedUntil;
+  return G.phase==='play'&&G.t>=p.distractedUntil;                                              // any time during a problem: mid-task (your clock keeps running) or after finishing. Only Allo! locks it
 }
 // The figure doing it changes its own state here and tells everyone; what it does to the others happens in onEvent, in each browser.
 function useAbility(p,target,force){
@@ -763,7 +768,7 @@ function syncPlay(p,t){
   put('pl-sec',sec);$('pl-bar').style.width=(frac*100).toFixed(1)+'%';
   if(inp.readOnly===canType)inp.readOnly=!canType;dis('pl-next',!canNext);put('pl-note',t-G.noteAt<4?G.note:'');syncGhost(p,S,canType);
   const cu=canUse(p);let lab=p.ch.abil;
-  if(!cu&&!p.done&&!bz&&!p.asleep){if(t<p.cdUntil)lab+=' (klar om '+Math.ceil(p.cdUntil-t)+' s)';else if(p.ch.id==='christian')lab+=' (kræver over '+da(P.peak)+' promille)';else lab+=' (mellem to opgaver)';}
+  if(!cu&&!bz&&!p.asleep){if(t<p.cdUntil)lab+=' (klar om '+Math.ceil(p.cdUntil-t)+' s)';else if(p.ch.id==='christian'&&p.bac<=P.peak)lab+=' (kræver over '+da(P.peak)+' promille)';}
   put('pl-abil',lab);dis('pl-abil',!cu);if(tgOpen&&!cu)closeTargets();
   show('pl-stop',G.phase==='play'&&isHost()&&t-G.tPhase>STALL);
 }
@@ -805,9 +810,16 @@ function doAbility(){
   for(const o of G.players){if(o===p||o.done)continue;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=o.ch.name+' '+o.progress+'/'+G.need;b.onclick=()=>{closeTargets();useAbility(p,o);focusInput();};box.appendChild(b);}
   box.onkeydown=e=>{if(e.key==='Escape'){closeTargets();focusInput();}};if(box.firstChild)box.firstChild.focus();
 }
-inp.addEventListener('keydown',e=>{
-  const p=G.players[G.me];if(p)p.lastKey=G.t;
-  if(e.key==='Enter'){e.preventDefault();onEnter();}else if(e.key==='ArrowUp'){e.preventDefault();doSip();}else if(e.key==='ArrowDown'){e.preventDefault();doAbility();}
+// The game keys work wherever the focus happens to be, not only inside the answer line: a click on the drawing must not switch them off.
+document.addEventListener('keydown',e=>{
+  const p=G.players[G.me],ph=G.phase,t=e.target,tag=t&&t.tagName;
+  if(!p||G.mode==='home'||ph==='lobby'||ph==='over'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(t!==inp&&(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'))return;                 // some other field has the keys
+  if(t===inp)p.lastKey=G.t;
+  if(e.key==='ArrowUp'){e.preventDefault();doSip();}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(ph==='play'||ph==='countdown')doAbility();}
+  else if(e.key==='Enter'){if(tag==='BUTTON')return;e.preventDefault();if(ph==='play'){onEnter();focusInput();}}
+  else if(e.key.length===1&&t!==inp&&tag!=='BUTTON'&&ph==='play')focusInput();          // start typing anywhere and the letters land in the answer line
 });
 $('pl-next').onclick=()=>{onEnter();focusInput();};
 $('pl-abil').onclick=()=>{doAbility();if(!tgOpen)focusInput();};
@@ -876,7 +888,7 @@ if(!G.uid){G.uid='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(
 fetch('opgaver.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject(new Error('opgaver'))).then(t=>{const a=parseTasks(t);if([1,2,3].every(k=>a.some(q=>q[0]===k)))TASKS=a;}).catch(()=>{});
 // Handy from the browser console, and what the tests drive.
 window.oeuler={G,P,clock,net,skill,pend,matches,tasks:()=>TASKS,manual(on){G.manual=on!==false;clock.man=G.t;},step(dt){clock.man+=dt;G.t=clock.man;step(dt);},render:()=>render(performance.now()),
-  jump,demo,setBac,useAbility,enterSolo,createRoom,joinRoom,claim,startGame,amCoord,isHost,stage:()=>giftStage(G.g),gift:(f,to)=>playGift({f,to:String(to),t:G.t})};
+  jump,demo,setBac,useAbility,autoTargets,enterSolo,createRoom,joinRoom,claim,startGame,amCoord,isHost,stage:()=>giftStage(G.g),gift:(f,to)=>playGift({f,to:String(to),t:G.t})};
 function start(d){
   d=d||{};if(d.P)for(const k in SL)if(typeof d.P[k]==='number')P[k]=d.P[k];if(d.set)G.set=cleanSet(d.set);
   resetPlayers();syncSettings();syncLab();
