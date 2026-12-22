@@ -703,7 +703,7 @@ let pipKey='',endKey='',bubKey='',ghostKey='',tgOpen=false,needFocus=false,homeM
 function focusInput(){if(G.active&&!G.auto)try{inp.focus({preventScroll:true});}catch(e){}}
 function statusText(){
   if(G.mode==='home')return'Et spil for fire ved et bord i Sydenden.';if(G.mode==='solo')return'Du spiller alene mod bots.';
-  const n=Object.keys(G.pres).length;return'Spil '+G.code+'. '+(!G.conn?'Ingen forbindelse lige nu.':n<2?'Du er her alene.':n+' er her.')+(isHost()?' Du er vært.':'');
+  const n=Object.keys(G.pres).length;return'Spil '+G.code+'. '+(!G.conn?'Ingen forbindelse lige nu.':n<2?'Spil med bots.':n+' er her.')+(isHost()?' Du er vært.':'');
 }
 function syncUI(){
   const ph=G.phase,me=G.players[G.me],home=G.mode==='home',seat=!home&&(ph==='lobby'||G.me<0);
@@ -793,7 +793,7 @@ function syncEnd(){
 }
 function buildOver(){
   const tb=$('ov-body');tb.textContent='';
-  for(const p of G.players){const tr=document.createElement('tr');[subj(p),p.stats.first,da(r2(p.stats.alc),1),Math.round(p.stats.peak)+' s',p.stats.wrong,p.stats.to].forEach((v,k)=>{const td=document.createElement(k?'td':'th');td.textContent=v;tr.appendChild(td);});tb.appendChild(tr);}
+  for(const p of G.players){const tr=document.createElement('tr');[p.i===G.me?'Dig':p.ch.name,p.stats.first,da(r2(p.stats.alc),1),Math.round(p.stats.peak)+' s',p.stats.wrong,p.stats.to].forEach((v,k)=>{const td=document.createElement(k?'td':'th');td.textContent=v;tr.appendChild(td);});tb.appendChild(tr);}
   $('ov-again').hidden=!isHost();$('ov-wait').textContent=isHost()?'':'Værten kan starte et nyt spil.';
 }
 function showOver(on){const el=$('over');if(on){buildOver();el.hidden=false;void el.offsetWidth;el.classList.add('on');}else{el.classList.remove('on');el.hidden=true;}}   // fades in over 2.6 s
