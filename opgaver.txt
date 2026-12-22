@@ -1,0 +1,136 @@
+# Opgaver til Projekt Øeuler
+#
+# Én opgave pr. linje:   niveau | spørgsmål | svar ; alternative svar
+#
+#   niveau 1 = let     (det får man på Ballmer-toppen)
+#   niveau 2 = middel  (det får man som ædru)
+#   niveau 3 = svær    (det får man, når man er fuld eller på vej op mod toppen)
+#
+#   Det første svar er det, der vises som spøgelsestekst på toppen.
+#   Linjer, der begynder med #, og tomme linjer bliver sprunget over.
+#   Løst svartjek ser bort fra store og små bogstaver, mellemrum og en afsluttende parentes,
+#   så np.zeros, NP.Zeros og np.zeros((3, 3)) er det samme. numpy. og pyplot. bliver læst som np. og plt.
+#   Et svar, der begynder med punktum (fx .append), godkender også minliste.append og minliste.append(3).
+#   Strengt svartjek kræver præcis ét af svarene, som de står her.
+#   np. og plt. skal altid skrives med: zeros alene tæller ikke.
+#
+#   Ret, slet og tilføj løs. Spillet læser filen, hver gang siden åbnes, og der skal bare være
+#   mindst én opgave på hvert niveau. Brug ikke tegnet | i et spørgsmål og ikke ; inde i et svar.
+
+# ---------- Let: Python ----------
+1 | Hvordan skriver jeg noget ud på skærmen? | print
+1 | Hvor lang er min liste? | len
+1 | Hvilken type har min variabel? | type
+1 | Jeg skal bruge tallene fra 0 til 9 i en løkke. | range
+1 | Lav min streng om til et heltal. | int
+1 | Lav mit tal om til en streng. | str
+1 | Lav min streng om til et kommatal. | float
+1 | Hvad er den største værdi i min liste? | max
+1 | Hvad er den mindste værdi i min liste? | min
+1 | Læg alle tallene i min liste sammen. | sum
+1 | Den numeriske værdi af x? | abs ; np.abs ; np.absolute
+1 | Afrund mit tal. | round ; np.round ; np.around
+
+# ---------- Let: NumPy ----------
+1 | Jeg vil have et array fyldt med nuller. | np.zeros
+1 | Jeg vil have et array fyldt med ettaller. | np.ones
+1 | Lav min liste om til et array. | np.array ; np.asarray
+1 | Hvad er gennemsnittet af mit array? | np.mean ; np.average ; .mean
+1 | Jeg skal bruge kvadratroden af x. | np.sqrt ; math.sqrt
+1 | Hvad er den største værdi i mit array? | np.max ; np.amax ; .max
+1 | Hvad er summen af mit array? | np.sum ; .sum
+1 | Jeg skal bruge pi. | np.pi ; math.pi
+1 | Sinus til x? | np.sin ; math.sin
+1 | Cosinus til x? | np.cos ; math.cos
+1 | Den naturlige logaritme til x? | np.log ; math.log
+1 | e opløftet i x? | np.exp ; math.exp
+
+# ---------- Let: Matplotlib ----------
+1 | Tegn y mod x som en kurve. | plt.plot
+1 | Vis figuren. | plt.show
+1 | Sæt en titel på plottet. | plt.title
+1 | Sæt navn på x-aksen. | plt.xlabel
+1 | Sæt navn på y-aksen. | plt.ylabel
+1 | Jeg mangler en legend til mine kurver. | plt.legend
+1 | Tegn mine punkter som et scatterplot. | plt.scatter
+1 | Jeg vil gemme min figur. | plt.savefig
+1 | Tegn et histogram. | plt.hist
+
+# ---------- Middel: Python ----------
+2 | Sortér min liste uden at ændre den. | sorted
+2 | Tilføj et element sidst i min liste. | .append ; append ; list.append
+2 | Jeg vil løbe gennem to lister på én gang. | zip
+2 | Jeg vil have både indeks og element i min løkke. | enumerate
+2 | Åbn en fil. | open
+2 | Del min streng op ved mellemrum. | .split ; split ; str.split
+2 | Sæt en liste af strenge sammen til én streng. | .join ; join ; str.join
+2 | Fjern mellemrum i begge ender af min streng. | .strip ; strip ; str.strip
+2 | Erstat en del af min streng med noget andet. | .replace ; replace ; str.replace
+2 | Bed brugeren om at skrive noget. | input
+2 | Hvilket nøgleord definerer en funktion? | def
+2 | Hvilke nøgler har min dictionary? | .keys ; keys ; dict.keys
+
+# ---------- Middel: NumPy ----------
+2 | Jeg har brug for uniforme tilfældige tal, hvad skal jeg bruge? | np.random.rand ; np.random.uniform ; np.random.random
+2 | Giv mig 100 punkter jævnt fordelt mellem 0 og 1. | np.linspace
+2 | Normalfordelte tilfældige tal, tak. | np.random.randn ; np.random.normal ; np.random.standard_normal
+2 | Hvor i arrayet ligger den største værdi? | np.argmax ; .argmax
+2 | Hvad er standardafvigelsen? | np.std ; .std
+2 | Heltallene fra 0 til n-1 som et array? | np.arange
+2 | Sortér mit array. | np.sort
+2 | Hvad er medianen? | np.median
+2 | Hvilken form har mit array? | .shape ; shape ; np.shape
+2 | Giv mit array en ny form. | np.reshape ; .reshape ; reshape
+2 | Sæt to arrays sammen til ét. | np.concatenate ; np.append ; np.hstack ; np.vstack ; np.stack
+2 | Titalslogaritmen til x? | np.log10 ; math.log10
+2 | Tilfældige heltal mellem 0 og 9? | np.random.randint
+2 | De unikke værdier i mit array? | np.unique
+2 | Enhedsmatricen? | np.eye ; np.identity
+
+# ---------- Middel: Matplotlib ----------
+2 | Lav en ny figur. | plt.figure
+2 | Lav en figur med flere subplots. | plt.subplots ; plt.subplot
+2 | Sæt grænserne på x-aksen. | plt.xlim
+2 | Sæt grænserne på y-aksen. | plt.ylim
+2 | Tegn datapunkter med fejlbjælker. | plt.errorbar
+2 | Vis et 2D-array som et billede. | plt.imshow
+2 | Tilføj en colorbar. | plt.colorbar
+2 | Tænd for gitterlinjerne. | plt.grid
+2 | Tegn et søjlediagram. | plt.bar
+2 | Skift til xkcd-stil. | plt.xkcd
+
+# ---------- Svær: Python ----------
+3 | Anvend en funktion på hvert element uden en løkke. | map
+3 | Behold kun de elementer, der opfylder en betingelse. | filter
+3 | Hvilket nøgleord fanger en fejl? | except
+3 | Hvilket nøgleord kaster en fejl? | raise
+3 | Hvilket nøgleord giver værdier én ad gangen fra en generator? | yield
+3 | En lille anonym funktion på én linje? | lambda
+3 | Hvilken funktion tjekker, om min variabel er et heltal? | isinstance ; type
+3 | Hent en værdi fra en dictionary med en standardværdi, hvis nøglen mangler. | .get ; get ; dict.get
+
+# ---------- Svær: NumPy ----------
+3 | Find egenværdierne af min matrix. | np.linalg.eig ; np.linalg.eigvals ; np.linalg.eigh ; np.linalg.eigvalsh
+3 | Invertér min matrix. | np.linalg.inv
+3 | Punkter jævnt fordelt på en log-skala? | np.logspace ; np.geomspace
+3 | Løbende sum af et array? | np.cumsum
+3 | Vælg x hvor betingelsen er sand, ellers y. | np.where
+3 | Fouriertransformér mit signal. | np.fft.fft ; np.fft.rfft
+3 | Fit et polynomium til mine data. | np.polyfit
+3 | Indlæs en tekstfil med tal. | np.loadtxt ; np.genfromtxt
+3 | Integrér numerisk med trapezreglen. | np.trapz ; np.trapezoid
+3 | Løs ligningssystemet Ax = b. | np.linalg.solve
+3 | Lav et 2D-gitter af koordinater ud fra x og y. | np.meshgrid
+3 | Interpolér lineært mellem mine datapunkter. | np.interp
+3 | Hvilke indekser sorterer mit array? | np.argsort
+3 | Jeg vil have 16-, 50- og 84-percentilen. | np.percentile ; np.quantile ; np.nanpercentile
+3 | Gennemsnit, der ignorerer NaN? | np.nanmean
+
+# ---------- Svær: Matplotlib ----------
+3 | Log-log-plot? | plt.loglog
+3 | Gør y-aksen logaritmisk. | plt.yscale ; plt.semilogy
+3 | Fyld området mellem to kurver. | plt.fill_between
+3 | Mine labels overlapper. Hvad retter op på layoutet? | plt.tight_layout
+3 | Tegn konturlinjer. | plt.contour ; plt.contourf
+3 | Tegn en vandret linje på tværs af plottet. | plt.axhline ; plt.hlines
+3 | Vend x-aksen om, som man gør med magnituder. | plt.gca().invert_xaxis ; ax.invert_xaxis ; plt.gca().invert_xaxis() ; ax.invert_xaxis()
