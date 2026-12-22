@@ -1,18 +1,14 @@
 // Projekt Øeuler: the connection to your Firebase Realtime Database.
-//
-// Paste the config object from the Firebase console below (README.md says where to find it).
-// While this says null, the game only offers solo play against bots.
-
-window.OEULER_FIREBASE = null;
-
-/* Filled in, it looks like this. The databaseURL line must be there:
+// This is the config object from the Firebase console, and nothing else from that snippet.
+// The game only needs databaseURL; the other lines are harmless.
 
 window.OEULER_FIREBASE = {
-  apiKey: "AIza...",
-  authDomain: "projekt-oeuler.firebaseapp.com",
-  databaseURL: "https://projekt-oeuler-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "projekt-oeuler",
-  appId: "1:1234567890:web:abcdef123456"
+  apiKey: "AIzaSyAqii9-VgziaaRsCB91Re7apRy-weONMa0",
+  authDomain: "projektoeuler.firebaseapp.com",
+  databaseURL: "https://projektoeuler-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "projektoeuler",
+  storageBucket: "projektoeuler.firebasestorage.app",
+  messagingSenderId: "64548668626",
+  appId: "1:64548668626:web:ee98a1d89410c9d690590b",
+  measurementId: "G-CQ53QFT8V9"
 };
-
-*/
